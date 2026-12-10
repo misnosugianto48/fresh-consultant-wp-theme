@@ -92,13 +92,13 @@ while ( have_posts() ) : the_post();
 	<?php
 	$rel = new WP_Query( array( 'post_type' => 'pelatihan', 'posts_per_page' => 3, 'post__not_in' => array( $id ), 'no_found_rows' => true,
 		'tax_query' => has_term( '', 'kategori_pelatihan', $id ) ? array( array( 'taxonomy' => 'kategori_pelatihan', 'field' => 'term_id', 'terms' => wp_get_post_terms( $id, 'kategori_pelatihan', array( 'fields' => 'ids' ) ) ) ) : array() ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
-	<?php do_action( 'fc_before_related', $id ); ?>
+	do_action( 'fc_before_related', $id );
 	if ( $rel->have_posts() ) : ?>
 	<section class="fc-related"><div class="fc-container">
 		<h2><?php esc_html_e( 'Pelatihan yang Mungkin Anda Butuhkan', 'fresh-consultant' ); ?></h2>
 		<div class="fc-cards"><?php while ( $rel->have_posts() ) : $rel->the_post(); fc_card(); endwhile; wp_reset_postdata(); ?></div>
 	</div></section>
 	<?php endif;
-	<?php do_action( 'fc_after_related', $id ); ?>
+	do_action( 'fc_after_related', $id );
 endwhile;
 get_footer();
