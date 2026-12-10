@@ -6,7 +6,9 @@ Tema custom untuk PT Fresh Galang Mandiri. Mencakup 3 halaman dari desain: **Daf
 
 Buka langsung di browser tanpa install WordPress:
 
-https://wpplayground.net/
+- **WordPress Playground (playground.wordpress.net)**: <https://playground.wordpress.net/>
+
+  *Testing lingkungan WordPress langsung di browser tanpa install lokal*
 
 1. Klik **Download WP** → pilih **WordPress** (latest).
 2. Di dashboard, **Appearance → Themes → Add New → Upload Theme**, pilih `fresh-consultant.zip`.
@@ -15,6 +17,8 @@ https://wpplayground.net/
 5. **Appearance → Menus**: buat menu dan tetapkan ke lokasi *Menu Utama* dan *Menu Footer*. Tanpa menu, tema memakai menu bawaan (Beranda, Tentang Kami, Pelatihan ▾, Artikel, Aktivitas, Kontak) yang menunjuk ke `/tentang-kami/`, `/kontak/`, `/artikel/`, `/aktivitas/`.
 6. **Pages → Add New** → judul "Pendaftaran Pelatihan" → Template: **Pendaftaran Pelatihan**.
 7. **Pelatihan → Tambah Pelatihan**: isi judul, deskripsi, Featured Image, kategori, dan kotak **Detail Pelatihan**.
+
+*Catatan: Semua langkah di atas dapat dilakukan langsung di https://playground.wordpress.net/ tanpa perlu instalasi lokal WordPress.*
 
 ## Instalasi manual
 
