@@ -2,7 +2,21 @@
 
 Tema custom untuk PT Fresh Galang Mandiri. Mencakup 3 halaman dari desain: **Daftar Pelatihan** (archive), **Detail Pelatihan**, **Pendaftaran Pelatihan** (form 3 langkah).
 
-## Instalasi
+## Coba cepat (WP Playground)
+
+Buka langsung di browser tanpa install WordPress:
+
+https://wpplayground.net/
+
+1. Klik **Download WP** → pilih **WordPress** (latest).
+2. Di dashboard, **Appearance → Themes → Add New → Upload Theme**, pilih `fresh-consultant.zip`.
+3. **Activate**, lalu **Settings → Permalinks → Save Changes** (agar URL `/pelatihan/` aktif).
+4. **Appearance → Customize → Fresh Consultant: Konten**: isi logo, hero, foto panel pendaftaran, badge ALPK3/ISO, sosial media, kontak, dan email penerima pendaftaran.
+5. **Appearance → Menus**: buat menu dan tetapkan ke lokasi *Menu Utama* dan *Menu Footer*. Tanpa menu, tema memakai menu bawaan (Beranda, Tentang Kami, Pelatihan ▾, Artikel, Aktivitas, Kontak) yang menunjuk ke `/tentang-kami/`, `/kontak/`, `/artikel/`, `/aktivitas/`.
+6. **Pages → Add New** → judul "Pendaftaran Pelatihan" → Template: **Pendaftaran Pelatihan**.
+7. **Pelatihan → Tambah Pelatihan**: isi judul, deskripsi, Featured Image, kategori, dan kotak **Detail Pelatihan**.
+
+## Instalasi manual
 
 1. Dashboard → Appearance → Themes → Add New → Upload Theme → pilih `fresh-consultant.zip` → Activate.
 2. Settings → Permalinks → klik **Save Changes** (memastikan URL `/pelatihan/` aktif).
@@ -27,3 +41,5 @@ Semua kiriman form disimpan di menu **Pendaftaran** (read-only) dan dikirim via 
 - Font: Plus Jakarta Sans & Inter dimuat dari Google Fonts (dugaan dari desain; ganti di `inc/enqueue.php` bila berbeda atau ingin self-host).
 - Form: nonce, honeypot, rate limit 10 detik per IP, sanitasi & validasi server.
 - JavaScript vanilla, tanpa dependensi; menghormati `prefers-reduced-motion`.
+- Template kartu pelatihan ada di `template-parts/loop/card-pelatihan.php`, bisa ditimpa child theme.
+- Hook tersedia di `archive-pelatihan.php` dan `single-pelatihan.php` untuk menyisipkan konten tanpa edit file induk.
