@@ -69,6 +69,7 @@ while ( have_posts() ) : the_post();
 			</section>
 			<?php endif; ?>
 		</div>
+		<?php do_action( 'fc_before_registration_form', $id ); ?>
 		<aside class="fc-side" id="daftar" aria-label="<?php esc_attr_e( 'Formulir pendaftaran', 'fresh-consultant' ); ?>">
 			<form class="fc-formcard" data-fc-form novalidate>
 				<input type="hidden" name="action" value="fc_submit"><input type="hidden" name="form_type" value="contact">
@@ -85,16 +86,19 @@ while ( have_posts() ) : the_post();
 				<div class="fc-status" role="status" aria-live="polite"></div>
 			</form>
 		</aside>
+		<?php do_action( 'fc_after_registration_form', $id ); ?>
 	</div>
 
 	<?php
 	$rel = new WP_Query( array( 'post_type' => 'pelatihan', 'posts_per_page' => 3, 'post__not_in' => array( $id ), 'no_found_rows' => true,
 		'tax_query' => has_term( '', 'kategori_pelatihan', $id ) ? array( array( 'taxonomy' => 'kategori_pelatihan', 'field' => 'term_id', 'terms' => wp_get_post_terms( $id, 'kategori_pelatihan', array( 'fields' => 'ids' ) ) ) ) : array() ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	<?php do_action( 'fc_before_related', $id ); ?>
 	if ( $rel->have_posts() ) : ?>
 	<section class="fc-related"><div class="fc-container">
 		<h2><?php esc_html_e( 'Pelatihan yang Mungkin Anda Butuhkan', 'fresh-consultant' ); ?></h2>
-		<div class="fc-cards"><?php while ( $rel->have_posts() ) : $rel->the_post(); fc_card( get_the_ID() ); endwhile; wp_reset_postdata(); ?></div>
+		<div class="fc-cards"><?php while ( $rel->have_posts() ) : $rel->the_post(); fc_card(); endwhile; wp_reset_postdata(); ?></div>
 	</div></section>
 	<?php endif;
+	<?php do_action( 'fc_after_related', $id ); ?>
 endwhile;
 get_footer();

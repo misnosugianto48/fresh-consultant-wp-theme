@@ -61,6 +61,7 @@ if ( 'ya' !== $sert ) {
 	</div>
 </form>
 
+<?php do_action( 'fc_before_archive_blocks' ); ?>
 <?php foreach ( $blocks as $b ) :
 	$q = fc_training_query( $b['cert'], (int) fc_get( $b['param'] ) ?: 1 );
 	?>
@@ -68,9 +69,11 @@ if ( 'ya' !== $sert ) {
 		<div class="fc-container">
 			<h2 class="fc-reveal"><?php echo esc_html( $b['title'] ); ?></h2>
 			<?php if ( $q->have_posts() ) : ?>
+				<?php do_action( 'fc_before_cards', $b['id'], $b['cert'] ); ?>
 				<div class="fc-cards">
-					<?php while ( $q->have_posts() ) : $q->the_post(); fc_card( get_the_ID() ); endwhile; wp_reset_postdata(); ?>
+					<?php while ( $q->have_posts() ) : $q->the_post(); fc_card(); endwhile; wp_reset_postdata(); ?>
 				</div>
+				<?php do_action( 'fc_after_cards', $b['id'], $b['cert'] ); ?>
 				<?php fc_pager( (int) $q->max_num_pages, max( 1, (int) fc_get( $b['param'] ) ), $b['param'], '#' . $b['id'] ); ?>
 			<?php else : ?>
 				<p class="fc-empty"><?php esc_html_e( 'Tidak ada pelatihan yang cocok dengan pencarian Anda.', 'fresh-consultant' ); ?></p>
@@ -78,4 +81,5 @@ if ( 'ya' !== $sert ) {
 		</div>
 	</section>
 <?php endforeach; ?>
+<?php do_action( 'fc_after_archive_blocks' ); ?>
 <?php get_footer(); ?>

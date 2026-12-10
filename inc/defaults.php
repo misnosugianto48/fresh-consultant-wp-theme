@@ -7,25 +7,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function fc_default_page( $slug, $title, $template = '' ) {
+function fc_default_page( $slug, $title, $template = '', $content = '' ) {
 	$p = get_page_by_path( $slug );
 	if ( $p ) {
 		return (int) $p->ID;
 	}
-	$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => '' ) );
+	$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ) );
 	if ( $id && ! is_wp_error( $id ) && $template ) {
 		update_post_meta( $id, '_wp_page_template', $template );
 	}
 	return is_wp_error( $id ) ? 0 : (int) $id;
 }
 
+function fc_default_content( $slug ) {
+	switch ( $slug ) {
+		case 'tentang-kami':
+			return '<p class="fc-prose">PT Fresh Galang Mandiri adalah lembaga pelatihan dan konsultasi yang berfokus pada pengembangan kompetensi kemampuan manusia dan keselamatan kerja.</p><p class="fc-prose">Kami hadir untuk membantu individu dan perusahaan siap menghadapi tantangan profesional melalui program pelatihan terstruktur, bermutu, dan bersertifikasi.</p>';
+		case 'artikel':
+			return '<p class="fc-prose">Halaman artikel akan diisi dengan informasi terbaru, tips, dan berputar seputar dunia pelatihan serta sertifikasi kompetensi.</p><p class="fc-prose">Tunggu update menarik dari kami.</p>';
+		case 'aktivitas':
+			return '<p class="fc-prose">Kegiatan dan acara pelatihan yang telah kami adakan akan ditampilkan di halaman ini.</p><p class="fc-prose">Lihat jejak pelatihan kami bersama mitra dan peserta di berbagai kota.</p>';
+		case 'kontak':
+			return '<p class="fc-prose">Butuh konsultasi atau informasi lebih lanjut tentang program pelatihan kami?</p><p class="fc-prose">Hubungi kami melalui kontak di bawah atau isi formulir di halaman ini.</p>';
+		default:
+			return '';
+	}
+}
+
 function fc_build_default_menus( $assign_force = false ) {
 	$pages = array(
-		'tentang-kami' => fc_default_page( 'tentang-kami', 'Tentang Kami' ),
-		'artikel'      => fc_default_page( 'artikel', 'Artikel' ),
-		'aktivitas'    => fc_default_page( 'aktivitas', 'Aktivitas' ),
-		'kontak'       => fc_default_page( 'kontak', 'Kontak' ),
-		'pendaftaran'  => fc_default_page( 'pendaftaran-pelatihan', 'Pendaftaran Pelatihan', 'page-templates/pendaftaran.php' ),
+		'tentang-kami' => fc_default_page( 'tentang-kami', 'Tentang Kami', '', fc_default_content( 'tentang-kami' ) ),
+		'artikel'      => fc_default_page( 'artikel', 'Artikel', '', fc_default_content( 'artikel' ) ),
+		'aktivitas'    => fc_default_page( 'aktivitas', 'Aktivitas', '', fc_default_content( 'aktivitas' ) ),
+		'kontak'       => fc_default_page( 'kontak', 'Kontak', '', fc_default_content( 'kontak' ) ),
+		'pendaftaran'  => fc_default_page( 'pendaftaran-pelatihan', 'Pendaftaran Pelatihan', 'page-templates/pendaftaran.php', '' ),
 	);
 	$arch = get_post_type_archive_link( 'pelatihan' ) ?: home_url( '/pelatihan/' );
 	$add_link = function ( $menu, $title, $url, $parent = 0 ) {
