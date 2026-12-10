@@ -1,0 +1,29 @@
+# Fresh Consultant — WordPress Theme
+
+Tema custom untuk PT Fresh Galang Mandiri. Mencakup 3 halaman dari desain: **Daftar Pelatihan** (archive), **Detail Pelatihan**, **Pendaftaran Pelatihan** (form 3 langkah).
+
+## Instalasi
+
+1. Dashboard → Appearance → Themes → Add New → Upload Theme → pilih `fresh-consultant.zip` → Activate.
+2. Settings → Permalinks → klik **Save Changes** (memastikan URL `/pelatihan/` aktif).
+3. Appearance → Customize → **Fresh Consultant: Konten**: isi logo versi terang, gambar hero, foto panel pendaftaran, badge ALPK3/ISO, sosial media, kontak, dan email penerima pendaftaran.
+4. Appearance → Menus: buat menu dan tetapkan ke lokasi *Menu Utama* dan *Menu Footer*. Tanpa menu, tema memakai menu bawaan (Beranda, Tentang Kami, Pelatihan ▾, Artikel, Aktivitas, Kontak) yang menunjuk ke `/tentang-kami/`, `/kontak/`, `/artikel/`, `/aktivitas/`. Buat halaman dengan slug tersebut atau atur menu sendiri agar tidak ada link mati.
+5. Pages → Add New → judul "Pendaftaran Pelatihan" → Template: **Pendaftaran Pelatihan**.
+6. Pelatihan → Tambah Pelatihan: isi judul, deskripsi, Featured Image, kategori, dan kotak **Detail Pelatihan**.
+
+## Format kotak Detail Pelatihan
+
+- Modul: `# Kelompok Dasar` lalu satu modul per baris; ulangi `# Kelompok ...` untuk kelompok berikutnya.
+- Persyaratan / Fasilitas / Training Method: satu butir per baris.
+- Jadwal: `Tanggal | Tempat | Kota` per baris.
+- Centang "Pelatihan bersertifikasi" agar tampil di blok *Sertifikasi*; jika tidak, masuk *Non Sertifikasi*.
+
+## Pendaftar
+
+Semua kiriman form disimpan di menu **Pendaftaran** (read-only) dan dikirim via `wp_mail` ke email penerima. Jika email gagal, data tetap tersimpan dan ditandai ✗. Untuk pengiriman email andal, pasang plugin SMTP.
+
+## Catatan teknis
+
+- Font: Plus Jakarta Sans & Inter dimuat dari Google Fonts (dugaan dari desain; ganti di `inc/enqueue.php` bila berbeda atau ingin self-host).
+- Form: nonce, honeypot, rate limit 10 detik per IP, sanitasi & validasi server.
+- JavaScript vanilla, tanpa dependensi; menghormati `prefers-reduced-motion`.
