@@ -47,3 +47,29 @@ Semua kiriman form disimpan di menu **Pendaftaran** (read-only) dan dikirim via 
 - JavaScript vanilla, tanpa dependensi; menghormati `prefers-reduced-motion`.
 - Template kartu pelatihan ada di `template-parts/loop/card-pelatihan.php`, bisa ditimpa child theme.
 - Hook tersedia di `archive-pelatihan.php` dan `single-pelatihan.php` untuk menyisipkan konten tanpa edit file induk.
+
+## Pengembangan dengan bantuan AI
+
+Tema ini dikembangkan dengan bantuan AI coding assistant (OpenCode), di bawah arahan dan review manusia. Disclosure ini sengaja ditulis terbuka: kode hasil AI tidak diperlakukan sebagai kode jadi tanpa pemeriksaan.
+
+**Peran AI:**
+
+- Refactor struktur: memindahkan kartu pelatihan dari fungsi PHP ke `template-parts/loop/card-pelatihan.php`, menambah hook extensibilitas (`fc_before_cards`, `fc_after_registration_form`, dll).
+- Mengisi konten stater halaman bawaan (Tentang Kami, Artikel, Aktivitas, Kontak) lewat `inc/defaults.php`.
+- Menulis dan memperbarui dokumentasi, termasuk bagian ini.
+- Membantu diagnosis bug: template Pendaftaran Pelatihan yang hilang pada halaman existing, dan syntax error di `single-pelatihan.php` yang menyebabkan critical error.
+- Pemeriksaan sintaks (`php -l`) sebelum commit.
+
+**Peran manusia (project owner):**
+
+- Menentukan kebutuhan dan arah: struktur boleh dirapikan, halaman bawaan tidak boleh kosong saat pertama install, README harus bisa dipakai orang lain lewat WP Playground.
+- Menguji langsung di WordPress Playground / Sandbox: mengaktifkan tema, klik menu Pelatihan, membuka detail pelatihan.
+- Melaporkan bug dari hasil uji (bukan dari tebakan): template hilang, menu tidak bisa diklik, critical error di `/pelatihan/pelatihan-k3/`.
+- Menyetujui setiap commit dan memutuskan perubahan yang masuk.
+
+**Batas dan tanggung jawab:**
+
+- AI bisa salah. Contoh nyata di proyek ini: refactor hook sempat menghasilkan syntax error fatal, dan perbaikan template awalnya hanya berlaku untuk halaman baru. Keduanya ketahuan lewat uji manusia, bukan lewat output AI.
+- Sebelum dipakai di produksi, tema tetap perlu review manual: keamanan form, pengiriman email/SMTP, aksesibilitas, dan konten bisnis.
+- Tidak ada kredensial, token, atau data pribadi di kode yang di-commit. Email penerima pendaftaran diatur lewat Customizer.
+- Tanggung jawab atas kode yang dirilis tetap pada pengembang manusia, bukan pada AI.
