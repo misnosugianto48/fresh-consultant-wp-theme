@@ -50,7 +50,7 @@ Semua kiriman form disimpan di menu **Pendaftaran** (read-only) dan dikirim via 
 
 ## Pengembangan dengan bantuan AI
 
-Tema ini dikembangkan dengan bantuan AI coding assistant (OpenCode), di bawah arahan dan review manusia. Disclosure ini sengaja ditulis terbuka: kode hasil AI tidak diperlakukan sebagai kode jadi tanpa pemeriksaan.
+Tema ini dikembangkan dengan bantuan AI coding assistant: **Claude** dan **Freebuff** (model **Nemotron 3.5**), di bawah arahan dan review manusia. Disclosure ini sengaja ditulis terbuka: kode hasil AI tidak diperlakukan sebagai kode jadi tanpa pemeriksaan.
 
 **Peran AI:**
 
