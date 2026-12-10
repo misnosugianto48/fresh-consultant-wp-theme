@@ -10,7 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 function fc_default_page( $slug, $title, $template = '', $content = '' ) {
 	$p = get_page_by_path( $slug );
 	if ( $p ) {
-		return (int) $p->ID;
+		$id = (int) $p->ID;
+		if ( $template ) {
+			update_post_meta( $id, '_wp_page_template', $template );
+		}
+		return $id;
 	}
 	$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ) );
 	if ( $id && ! is_wp_error( $id ) && $template ) {
